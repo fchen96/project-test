@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Idées de voyage 2027 — Hanna et Franck</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-page: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --border-subtle: #E2E8F0;
+      --text-primary: #111827;
+      --text-secondary: #374151;
+      --text-muted: #6B7280;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1, h2, h3, .font-heading {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    /* En-tête minimaliste */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background-color: rgba(248, 250, 252, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .header-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 18px 16px 14px;
+    }
+
+    .app-title {
+      font-size: clamp(1.25rem, 3.2vw, 1.625rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+    }
+
+    /* Barre d'onglets horizontale */
+    .tabs-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .tabs-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      flex-shrink: 0;
+      appearance: none;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-card);
+      color: var(--text-secondary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 9px 15px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      line-height: 1.2;
+    }
+
+    .tab-btn:hover {
+      border-color: #CBD5E1;
+      color: var(--text-primary);
+      background-color: #FFFFFF;
+    }
+
+    .tab-btn:focus-visible {
+      outline: 2px solid #2563EB;
+      outline-offset: 2px;
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background-color: #111827;
+      border-color: #111827;
+      color: #FFFFFF;
+      box-shadow: 0 1px 3px rgba(17, 24, 39, 0.14);
+    }
+
+    /* Conteneur principal centré (max 860px) */
+    .main-container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 22px 16px 48px;
+    }
+
+    .period-intro {
+      font-size: 0.96rem;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+      line-height: 1.55;
+    }
+
+    .cards-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Carte Destination */
+    .dest-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-left-width: 5px;
+      border-left-style: solid;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      transition: box-shadow 0.2s ease;
+    }
+
+    .dest-card:hover {
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+    }
+
+    .card-preview {
+      padding: 20px 20px 18px;
+    }
+
+    .rank-badge {
+      display: inline-flex;
+      align-items: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: #FFFFFF;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      margin-bottom: 12px;
+    }
+
+    .dest-title {
+      font-size: clamp(1.2rem, 2.6vw, 1.375rem);
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    .dest-cities {
+      font-size: 0.875rem;
+      font-weight: 600;
+      line-height: 1.4;
+      margin-bottom: 16px;
+    }
+
+    /* Grille des 4 vignettes d'informations clés */
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+
+    @media (min-width: 600px) {
+      .meta-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .meta-pill {
+      background-color: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--border-subtle);
+      border-radius: 11px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+
+    .meta-pill--wide {
+      grid-column: 1 / -1;
+    }
+
+    .meta-icon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: var(--text-muted);
+    }
+
+    .meta-content {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .meta-label {
+      display: block;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .meta-value {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.35;
+    }
+
+    .transport-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    .transport-lines strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .country-split {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .country-chip {
+      display: inline-flex;
+      align-items: center;
+      background-color: #F8FAFC;
+      border: 1px solid var(--border-subtle);
+      border-radius: 7px;
+      padding: 2px 8px;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .country-chip strong {
+      color: var(--text-primary);
+      margin-right: 4px;
+    }
+
+    /* Pied de vignette cliquable */
+    .card-toggle {
+      width: 100%;
+      appearance: none;
+      border: none;
+      border-top: 1px solid var(--border-subtle);
+      padding: 13px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color 0.16s ease;
+    }
+
+    .card-toggle:focus-visible {
+      outline: 2px solid #2563EB;
+      outline-offset: -2px;
+    }
+
+    .toggle-text {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 700;
+    }
+
+    .chevron-box {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-subtle);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .chevron-svg {
+      width: 16px;
+      height: 16px;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .chevron-svg.is-open {
+      transform: rotate(180deg);
+    }
+
+    /* Accordéon fluide via grid-template-rows */
+    .accordion-wrapper {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .accordion-wrapper.is-open {
+      grid-template-rows: 1fr;
+    }
+
+    .accordion-inner {
+      overflow: hidden;
+    }
+
+    .drawer-body {
+      border-top: 1px solid var(--border-subtle);
+      padding: 20px;
+      background-color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .section-heading {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .summary-text {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .stops-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .stop-pill {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 9999px;
+      border: 1px solid;
+    }
+
+    /* Timeline verticale jour par jour */
+    .timeline {
+      list-style: none;
+      position: relative;
+      padding-left: 20px;
+      margin-left: 5px;
+      border-left: 2px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .timeline-item {
+      position: relative;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -26px;
+      top: 5px;
+      width: 10px;
+      height: 10px;
+      border-radius: 9999px;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.08);
+    }
+
+    .day-header {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.35;
+      margin-bottom: 2px;
+    }
+
+    .day-desc {
+      font-size: 0.865rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    @media (min-width: 640px) {
+      .header-inner {
+        padding: 22px 24px 16px;
+      }
+      .main-container {
+        padding: 26px 24px 56px;
+      }
+      .card-preview {
+        padding: 24px 24px 20px;
+      }
+      .card-toggle {
+        padding: 14px 24px;
+      }
+      .drawer-body {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <h1 class="app-title">Idées de voyage 2027 — Hanna et Franck</h1>
+      <nav id="tabs-nav" class="tabs-nav" role="tablist" aria-label="Périodes de voyage 2027"></nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="main-container"></main>
+
+  <script>
+    const RANK_THEMES = {
+      1: {
+        badgeText: '#1 Recommandé',
+        accent: '#059669',
+        headerBg: 'linear-gradient(180deg, rgba(236, 253, 245, 0.65) 0%, rgba(255, 255, 255, 1) 100%)',
+        citiesColor: '#047857',
+        toggleBg: 'rgba(236, 253, 245, 0.55)',
+        toggleBgHover: 'rgba(236, 253, 245, 0.95)',
+        toggleColor: '#065F46',
+        stopBg: '#ECFDF5',
+        stopBorder: '#A7F3D0',
+        stopText: '#065F46',
+        timelineBorder: '#A7F3D0'
+      },
+      2: {
+        badgeText: '#2 Alternative',
+        accent: '#2563EB',
+        headerBg: 'linear-gradient(180deg, rgba(239, 246, 255, 0.65) 0%, rgba(255, 255, 255, 1) 100%)',
+        citiesColor: '#1D4ED8',
+        toggleBg: 'rgba(239, 246, 255, 0.55)',
+        toggleBgHover: 'rgba(239, 246, 255, 0.95)',
+        toggleColor: '#1E40AF',
+        stopBg: '#EFF6FF',
+        stopBorder: '#BFDBFE',
+        stopText: '#1E40AF',
+        timelineBorder: '#BFDBFE'
+      },
+      3: {
+        badgeText: '#3 Option',
+        accent: '#D97706',
+        headerBg: 'linear-gradient(180deg, rgba(255, 251, 235, 0.65) 0%, rgba(255, 255, 255, 1) 100%)',
+        citiesColor: '#B45309',
+        toggleBg: 'rgba(255, 251, 235, 0.55)',
+        toggleBgHover: 'rgba(255, 251, 235, 0.95)',
+        toggleColor: '#92400E',
+        stopBg: '#FFFBEB',
+        stopBorder: '#FDE68A',
+        stopText: '#92400E',
+        timelineBorder: '#FDE68A'
+      }
+    };
+
+    const TRAVEL_PERIODS = [
+      {
+        id: 'fevrier',
+        label: 'Février · 3 jours',
+        intro: 'Un week-end prolongé de 3 jours en France, facilement accessible depuis Paris.',
+        destinations: [
+          {
+            id: 'fev-1',
+            rank: 1,
+            title: 'Honfleur & Côte Fleurie',
+            cities: 'Honfleur · Deauville · Trouville-sur-Mer',
+            budget: '~320 € / pers.',
+            weather: 'Air 6-10 °C',
+            relief: 'Falaises, estuaire & plages',
+            allerParis: 'Train + bus (2h15)',
+            surPlace: 'Bus locaux (~1h cumulée)',
+            summary: "L'escapade normande la plus fluide depuis Paris pour flâner autour du Vieux Bassin, admirer les villas Belle Époque et respirer l'air iodé de la Côte Fleurie.",
+            stops: ['Honfleur (2 nuits)', 'Deauville & Trouville'],
+            days: [
+              {
+                header: 'Jour 1 — Honfleur',
+                desc: "Arrivée depuis Paris et balade autour du Vieux Bassin, dans les ruelles pavées du quartier Sainte-Catherine et sur la jetée face à l'estuaire de la Seine."
+              },
+              {
+                header: 'Jour 2 — Deauville & Trouville-sur-Mer',
+                desc: "Excursion côtière pour marcher sur les célèbres Planches de Deauville, explorer la halle aux poissons de Trouville et monter jusqu'au panorama du Mont Canisy."
+              },
+              {
+                header: 'Jour 3 — Honfleur & Côte de Grâce',
+                desc: "Ascension à pied jusqu'à la chapelle Notre-Dame-de-Grâce pour la vue sur le pont de Normandie, suivie d'un déjeuner au marché local avant le retour vers Paris."
+              }
+            ]
+          },
+          {
+            id: 'fev-2',
+            rank: 2,
+            title: 'Baie de Somme',
+            cities: 'Saint-Valery-sur-Somme · Le Crotoy · Le Hourdel',
+            budget: '~295 € / pers.',
+            weather: 'Air 5-9 °C',
+            relief: 'Estuaire sauvage, dunes & falaises',
+            allerParis: 'TER + bus (2h10)',
+            surPlace: 'Vélo & petit train (~1h30 cumulée)',
+            summary: "Un grand bol d'air au cœur d'une des plus belles baies du monde, entre cités médiévales perchées, marais sauvages et observation des phoques à marée basse.",
+            stops: ['Saint-Valery-sur-Somme (2 nuits)', 'Pointe du Hourdel & Le Crotoy'],
+            days: [
+              {
+                header: 'Jour 1 — Saint-Valery-sur-Somme',
+                desc: "Arrivée et découverte de la cité médiévale fortifiée, du quartier coloré des marins du Courtgain et de la promenade le long des quais de la baie."
+              },
+              {
+                header: 'Jour 2 — Pointe du Hourdel & Cayeux-sur-Mer',
+                desc: "Randonnée côtière le long des dunes et galets jusqu'à la pointe du Hourdel pour observer la colonie de phoques veaux-marins à marée basse."
+              },
+              {
+                header: 'Jour 3 — Le Crotoy & Parc du Marquenterre',
+                desc: "Traversée de la baie vers Le Crotoy pour explorer son port de pêche, ses plages immenses et les sentiers d'observation ornithologique du Marquenterre."
+              }
+            ]
+          },
+          {
+            id: 'fev-3',
+            rank: 3,
+            title: 'Saint-Malo & Dinard',
+            cities: 'Saint-Malo · Dinard · Cancale',
+            budget: '~350 € / pers.',
+            weather: 'Air 7-11 °C',
+            relief: 'Remparts, côte rocheuse & pointes',
+            allerParis: 'TGV direct (2h15)',
+            surPlace: 'Bus & bateau-bus (~1h15 cumulée)',
+            summary: "Le caractère maritime de la Bretagne Nord accessible en TGV direct, mêlant tour complet des remparts corsaires, villas balnéaires de Dinard et sentiers côtiers.",
+            stops: ['Saint-Malo (2 nuits)', 'Dinard & Cancale'],
+            days: [
+              {
+                header: 'Jour 1 — Saint-Malo',
+                desc: "Arrivée en TGV et tour intégral des remparts de la cité corsaire à marée haute, suivi d'une traversée à pied vers les forts du Grand Bé et du Petit Bé."
+              },
+              {
+                header: 'Jour 2 — Dinard',
+                desc: "Traversée en bateau-bus vers Dinard pour parcourir la promenade du Clair de Lune, la pointe du Moulinet et le sentier côtier bordé de villas Belle Époque."
+              },
+              {
+                header: 'Jour 3 — Cancale & Pointe du Grouin',
+                desc: "Excursion matinale vers le port de Cancale pour déguster des huîtres face au mont Saint-Michel et marcher sur les falaises sauvages de la pointe du Grouin."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'mai',
+        label: 'Mai · 7 jours',
+        intro: 'Une semaine de voyage au printemps, entre culture urbaine et moyenne montagne.',
+        destinations: [
+          {
+            id: 'mai-1',
+            rank: 1,
+            title: 'Géorgie',
+            cities: 'Tbilissi · Kazbegi · Mtskheta · Kakhétie',
+            budget: '~730 € / pers.',
+            weather: 'Air 18-24 °C',
+            relief: 'Haute montagne du Caucase & vallées',
+            allerParis: 'Vol direct ou 1 escale (4h50 à 7h)',
+            surPlace: 'Chauffeurs & minibus (~9h cumulées)',
+            summary: "Un dépaysement total aux portes de l'Europe, combinant les bains sulfureux et ruelles bohèmes de Tbilissi aux sommets enneigés du Grand Caucase face au mont Kazbek.",
+            stops: ['Tbilissi (4 nuits)', 'Stepantsminda / Kazbegi (2 nuits)'],
+            days: [
+              {
+                header: 'Jour 1 — Tbilissi',
+                desc: "Arrivée et première exploration de la vieille ville, de la forteresse de Narikala en téléphérique et du quartier historique des bains sulfureux d'Abanotubani."
+              },
+              {
+                header: 'Jour 2 — Tbilissi',
+                desc: "Visite de la cathédrale de la Trinité (Sameba), flânerie au marché aux puces du Pont Sec et montée au parc Mtatsminda pour le panorama au coucher du soleil."
+              },
+              {
+                header: 'Jour 3 — Mtskheta & Ananouri',
+                desc: "Route historique vers l'ancienne capitale spirituelle de Mtskheta, le monastère de Djvari surplombant le confluent des rivières et la forteresse d'Ananouri."
+              },
+              {
+                header: 'Jour 4 — Stepantsminda (Kazbegi)',
+                desc: "Randonnée emblématique jusqu'à l'église de la Trinité de Guerguéti perchée à 2 170 mètres d'altitude face au glacier du mont Kazbek."
+              },
+              {
+                header: 'Jour 5 — Vallée de Juta ou Truso',
+                desc: "Excursion pédestre dans les gorges alpines de Truso ou les prairies d'altitude de Juta au cœur des sommets du Grand Caucase avant le retour vers Tbilissi."
+              },
+              {
+                header: 'Jour 6 — Région de Kakhétie (Sighnaghi)',
+                desc: "Journée dans la vallée viticole d'Alazani avec visite du monastère de Bodbe, balade sur les remparts de Sighnaghi et dégustation de vins en jarres qvevri."
+              },
+              {
+                header: 'Jour 7 — Tbilissi',
+                desc: "Dernières emplettes au marché couvert de Dezerter Bazaar et promenade sur l'avenue Roustavéli avant le vol retour vers Paris."
+              }
+            ]
+          },
+          {
+            id: 'mai-2',
+            rank: 2,
+            title: 'Roumanie',
+            cities: 'Bucarest · Sinaia · Brașov · Sibiu',
+            budget: '~670 € / pers.',
+            weather: 'Air 17-23 °C',
+            relief: 'Massifs des Carpates & cités médiévales',
+            allerParis: 'Vol direct (2h55)',
+            surPlace: 'Trains directs & bus (~7h30 cumulées)',
+            summary: "Une immersion fluide et économique au cœur de la Transylvanie en train, entre châteaux néo-Renaissance, randonnées dans les Carpates et citadelles saxonnes préservées.",
+            stops: ['Brașov (4 nuits)', 'Sibiu (1 nuit)', 'Bucarest (1 nuit)'],
+            days: [
+              {
+                header: 'Jour 1 — Bucarest & Sinaia',
+                desc: "Arrivée à Bucarest et trajet en train vers les Carpates pour visiter le château royal de Peleș niché au milieu des forêts de sapins à Sinaia."
+              },
+              {
+                header: 'Jour 2 — Brașov',
+                desc: "Découverte de la place du Conseil, de l'Église Noire, des ruelles médiévales et ascension jusqu'au belvédère du mont Tâmpa dominant toute la cité."
+              },
+              {
+                header: 'Jour 3 — Château de Bran & Râșnov',
+                desc: "Excursion matinale vers la forteresse perchée de Bran puis visite de la citadelle paysanne de Râșnov offrant une vue dégagée sur les monts Bucegi."
+              },
+              {
+                header: 'Jour 4 — Parc national Piatra Craiului',
+                desc: "Journée de randonnée dans les gorges spectaculaires de Zărnești et les prairies alpines du massif de Piatra Craiului."
+              },
+              {
+                header: 'Jour 5 — Sibiu',
+                desc: "Trajet vers Sibiu pour parcourir ses trois grandes places historiques, franchir le Pont des Mensonges et explorer le musée ethnographique en plein air Astra."
+              },
+              {
+                header: 'Jour 6 — Bucarest',
+                desc: "Retour en train vers la capitale roumaine pour visiter le quartier historique de Lipscani, le passage Macca-Vilacrosse et le parc Herăstrău."
+              },
+              {
+                header: 'Jour 7 — Bucarest',
+                desc: "Matinée détente aux grands thermes tropicaux de Bucarest ou visite de l'Athénée roumain avant le vol retour vers Paris."
+              }
+            ]
+          },
+          {
+            id: 'mai-3',
+            rank: 3,
+            title: 'Slovénie',
+            cities: 'Ljubljana · Lac de Bled · Lac de Bohinj · Piran',
+            budget: '~820 € / pers.',
+            weather: 'Air 16-22 °C',
+            relief: 'Alpes juliennes, lacs & côte adriatique',
+            allerParis: 'Vol direct (1h55)',
+            surPlace: 'Bus régionaux (~6h cumulées)',
+            summary: "Un concentré spectaculaire de nature alpine et d'architecture vénitienne à moins de deux heures de Paris, reliant lacs glaciaires, gorges turquoise et côte adriatique.",
+            stops: ['Ljubljana (3 nuits)', 'Bled & Bohinj (2 nuits)', 'Piran (1 nuit)'],
+            days: [
+              {
+                header: 'Jour 1 — Ljubljana',
+                desc: "Arrivée dans la capitale slovène, promenade le long des quais de la Ljubljanica, traversée du Triple Pont et montée au château médiéval en funiculaire."
+              },
+              {
+                header: 'Jour 2 — Gorges de Vintgar & Lac de Bled',
+                desc: "Randonnée sur les passerelles en bois au-dessus des eaux émeraude des gorges de Vintgar, suivie du tour complet du lac de Bled et de la montée au belvédère d'Ojstrica."
+              },
+              {
+                header: 'Jour 3 — Lac de Bohinj & Cascade Savica',
+                desc: "Excursion au lac sauvage de Bohinj au cœur du parc national du Triglav, montée en téléphérique au mont Vogel et marche jusqu'à la cascade Savica."
+              },
+              {
+                header: 'Jour 4 — Grottes de Škocjan',
+                desc: "Exploration des immenses canyons souterrains classés à l'UNESCO à Škocjan avant de rejoindre la côte adriatique en fin de journée."
+              },
+              {
+                header: 'Jour 5 — Piran',
+                desc: "Journée dans la cité vénitienne de Piran entre la place Tartini, les anciens remparts panoramiques et la promenade côtière jusqu'à Portorož."
+              },
+              {
+                header: 'Jour 6 — Ljubljana',
+                desc: "Retour vers Ljubljana pour flâner au marché central conçu par Jože Plečnik et dans le quartier artistique alternatif de Metelkova."
+              },
+              {
+                header: 'Jour 7 — Ljubljana',
+                desc: "Balade matinale dans les allées du grand parc Tivoli et dernier café au bord de l'eau avant le vol retour."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'ete',
+        label: 'Été · 3 jours',
+        intro: 'Un week-end estival de 3 jours en France, entre océan, falaises et jardins.',
+        destinations: [
+          {
+            id: 'ete-1',
+            rank: 1,
+            title: 'Pays Basque',
+            cities: 'Biarritz · Saint-Jean-de-Luz · Hendaye',
+            budget: '~415 € / pers.',
+            weather: 'Air 25-29 °C · Eau 21-22 °C',
+            relief: 'Falaises atlantiques, plages & montagne',
+            allerParis: 'TGV direct (4h05)',
+            surPlace: 'Bus & train côtier (~1h15 cumulée)',
+            summary: "L'alliance parfaite entre océan Atlantique, falaises spectaculaires de la Corniche basque et villages blancs adossés aux premiers sommets des Pyrénées.",
+            stops: ['Saint-Jean-de-Luz ou Biarritz (2 nuits)', 'Hendaye'],
+            days: [
+              {
+                header: 'Jour 1 — Biarritz',
+                desc: "Arrivée en TGV, balade du phare jusqu'au Rocher de la Vierge, baignade à la Côte des Basques et arrêt gourmand aux halles de Biarritz."
+              },
+              {
+                header: 'Jour 2 — Saint-Jean-de-Luz & Sentier du Littoral',
+                desc: "Randonnée côtière sur les falaises entre Bidart et Saint-Jean-de-Luz, découverte du port historique et baignade dans la grande baie abritée."
+              },
+              {
+                header: 'Jour 3 — Corniche Basque & Hendaye',
+                desc: "Marche panoramique le long des falaises du domaine d'Abbadia jusqu'à la grande plage d'Hendaye et vue sur la baie de Txingudi avant le train retour."
+              }
+            ]
+          },
+          {
+            id: 'ete-2',
+            rank: 2,
+            title: 'Giverny & Vallée de la Seine',
+            cities: 'Giverny · Vernon · La Roche-Guyon',
+            budget: '~295 € / pers.',
+            weather: 'Air 24-28 °C',
+            relief: 'Falaises de craie, jardins & boucles de Seine',
+            allerParis: 'TER direct (50 min)',
+            surPlace: 'Navette & vélo (~1h30 cumulée)',
+            summary: "L'escapade estivale la plus rapide depuis Paris pour admirer les jardins de Claude Monet en pleine floraison et pédaler au pied des falaises blanches de la Seine.",
+            stops: ['Vernon / Giverny (2 nuits)', 'La Roche-Guyon'],
+            days: [
+              {
+                header: 'Jour 1 — Giverny',
+                desc: "Arrivée en train à Vernon, traversée vers Giverny pour visiter la maison et les jardins d'eau de Claude Monet dès l'ouverture et flâner dans les ruelles fleuries du village."
+              },
+              {
+                header: 'Jour 2 — La Roche-Guyon & Falaises de craie',
+                desc: "Excursion à vélo le long des boucles de la Seine jusqu'au château troglodytique de La Roche-Guyon et montée au donjon dominant toute la vallée."
+              },
+              {
+                header: 'Jour 3 — Vernon & Château de Bizy',
+                desc: "Découverte du Vieux Moulin enjambant la Seine à Vernon, promenade dans le parc du château de Bizy et marché local avant le retour rapide vers Paris."
+              }
+            ]
+          },
+          {
+            id: 'ete-3',
+            rank: 3,
+            title: "Dieppe & Côte d'Albâtre",
+            cities: 'Dieppe · Varengeville-sur-Mer · Pourville',
+            budget: '~305 € / pers.',
+            weather: 'Air 21-24 °C · Eau 18-19 °C',
+            relief: 'Hautes falaises de craie & plages',
+            allerParis: 'Train (2h25)',
+            surPlace: 'Marche & bus côtier (~1h cumulée)',
+            summary: "Une échappée maritime vivifiante face aux plus hautes falaises de craie de Normandie, entre le plus beau marché de France, jardins suspendus et plages de galets.",
+            stops: ['Dieppe (2 nuits)', 'Varengeville-sur-Mer'],
+            days: [
+              {
+                header: 'Jour 1 — Dieppe',
+                desc: "Arrivée en train, découverte du port de plaisance, montée au château-musée surplombant la mer et balade sur le vaste front de mer."
+              },
+              {
+                header: 'Jour 2 — Pourville & Varengeville-sur-Mer',
+                desc: "Randonnée sur le sentier des douaniers au sommet des falaises de craie jusqu'à la valleuse de Varengeville, son cimetière marin et le parc du Bois des Moutiers."
+              },
+              {
+                header: 'Jour 3 — Grand Marché de Dieppe & Pollet',
+                desc: "Immersion dans l'immense marché traditionnel du centre-ville, traversée du quartier historique des pêcheurs du Pollet et plateau de fruits de mer avant le retour."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'septembre',
+        label: 'Septembre · 14 jours',
+        intro: "Deux semaines de voyage en fin d'été, entre reliefs marqués et baignade en mer chaude.",
+        destinations: [
+          {
+            id: 'sep-1',
+            rank: 1,
+            title: 'Madère',
+            cities: 'Funchal · Santana · Porto Moniz · Porto Santo',
+            budget: '~1 445 € / pers.',
+            weather: 'Air 25-27 °C · Eau 23-24 °C',
+            relief: 'Pics volcaniques, falaises & plages',
+            allerParis: 'Vol direct (3h55)',
+            surPlace: 'Bus, transferts & ferry (~9h30 cumulées)',
+            summary: "L'île aux fleurs à la meilleure période de l'année, combinant randonnées vertigineuses au-dessus des nuages, falaises plongeant dans l'Atlantique et baignade sur l'île dorée de Porto Santo.",
+            stops: ['Funchal (7 nuits)', 'Porto Moniz ou São Vicente (3 nuits)', 'Porto Santo (3 nuits)'],
+            days: [
+              {
+                header: 'Jour 1 — Funchal',
+                desc: "Arrivée à Madère et balade dans la vieille ville (Zona Velha) entre ruelles peintes, front de mer et promenade dans le parc Santa Catarina."
+              },
+              {
+                header: 'Jour 2 — Funchal & Monte',
+                desc: "Immersion matinale au marché coloré des Lavradores, montée en téléphérique vers les jardins tropicaux de Monte et descente en paniers d'osier."
+              },
+              {
+                header: 'Jour 3 — Pico do Arieiro au Pico Ruivo',
+                desc: "Grande randonnée aérienne sur les crêtes volcaniques reliant les deux plus hauts sommets de l'île au-dessus de la mer de nuages."
+              },
+              {
+                header: 'Jour 4 — Ponta de São Lourenço',
+                desc: "Marche spectaculaire sur la presqu'île aride et ocre de l'extrême est entourée de falaises volcaniques et criques turquoise."
+              },
+              {
+                header: 'Jour 5 — Cabo Girão & Câmara de Lobos',
+                desc: "Découverte de la plateforme vitrée du Cabo Girão à 580 mètres au-dessus de l'océan suivie d'une balade dans le port de pêche de Câmara de Lobos."
+              },
+              {
+                header: 'Jour 6 — Vallée des Nonnes (Curral das Freiras)',
+                desc: "Excursion vers les belvédères d'Eira do Serrado dominant le cirque montagneux isolé de Curral das Freiras et ses forêts de châtaigniers."
+              },
+              {
+                header: 'Jour 7 — Santana & Levada do Caldeirão Verde',
+                desc: "Randonnée le long de la levada verdoyante à travers les tunnels et cascades jusqu'au cirque de Caldeirão Verde et visite des maisons traditionnelles de Santana."
+              },
+              {
+                header: 'Jour 8 — Côte Nord & São Vicente',
+                desc: "Trajet vers la côte nord sauvage, visite des grottes volcaniques de São Vicente et promenade sur les sentiers côtiers face aux vagues atlantiques."
+              },
+              {
+                header: 'Jour 9 — Rabaçal & Levada des 25 Fontes',
+                desc: "Randonnée dans la forêt primaire de lauriers (Laurisilva) jusqu'au lagon et aux vingt-cinq cascades de Rabaçal."
+              },
+              {
+                header: 'Jour 10 — Porto Moniz & Seixal',
+                desc: "Baignade dans les célèbres piscines naturelles de lave noire de Porto Moniz et détente sur la plage de sable noir volcanique de Seixal."
+              },
+              {
+                header: 'Jour 11 — Traversée vers Porto Santo',
+                desc: "Ferry matinal de 2h15 vers l'île voisine de Porto Santo et premier après-midi baignade sur ses 9 kilomètres de sable fin et doré."
+              },
+              {
+                header: 'Jour 12 — Porto Santo (Pico Castelo & Zimbralinho)',
+                desc: "Randonnée matinale au Pico Castelo pour la vue à 360° sur l'île, suivie d'une baignade dans la crique translucide de Zimbralinho."
+              },
+              {
+                header: 'Jour 13 — Porto Santo',
+                desc: "Journée libre entre farniente sur la plage, snorkeling le long de la pointe de Calheta et coucher de soleil depuis le belvédère de Portela."
+              },
+              {
+                header: 'Jour 14 — Funchal & Retour Paris',
+                desc: "Traversée retour en ferry vers Funchal et derniers achats au centre historique avant le vol retour vers Paris."
+              }
+            ]
+          },
+          {
+            id: 'sep-2',
+            rank: 2,
+            title: 'Monténégro & Albanie',
+            cities: 'Kotor · Durmitor · Himarë · Ksamil',
+            budget: '~1 260 € / pers.',
+            weather: 'Air 27-30 °C · Eau 24-25 °C',
+            relief: 'Fjords adriatiques, sommets & criques',
+            allerParis: 'Vol direct Paris–Podgorica / retour Tirana (2h30)',
+            countrySplit: [
+              { country: 'Monténégro', info: 'Bus (~5h30)' },
+              { country: 'Albanie', info: 'Bus & transferts (~7h30)' }
+            ],
+            summary: "Un itinéraire spectaculaire le long de l'Adriatique et de la mer Ionienne, reliant les fjords des Bouches de Kotor et les sommets du Durmitor aux criques translucides de la Riviera albanaise.",
+            stops: ['Bouches de Kotor (4 nuits)', 'Parc du Durmitor (3 nuits)', 'Riviera albanaise — Himarë (6 nuits)'],
+            days: [
+              {
+                header: 'Jour 1 — Kotor',
+                desc: "Arrivée au Monténégro et découverte de la vieille ville fortifiée de Kotor, de ses places vénitiennes et de ses ruelles pavées au pied des falaises."
+              },
+              {
+                header: 'Jour 2 — Remparts de Kotor & Perast',
+                desc: "Ascension matinale des 1 350 marches jusqu'à la forteresse Saint-Jean, suivie d'une excursion en bateau vers Perast et l'îlot Notre-Dame-du-Rocher."
+              },
+              {
+                header: 'Jour 3 — Parc national du Lovćen',
+                desc: "Montée par la route panoramique aux 25 lacets jusqu'au mausolée de Njegoš offrant une vue plongeante sur toute la baie de Kotor."
+              },
+              {
+                header: 'Jour 4 — Budva & Sveti Stefan',
+                desc: "Balade dans la citadelle côtière de Budva et le long du parc de Miločer face à la presqu'île emblématique de Sveti Stefan."
+              },
+              {
+                header: 'Jour 5 — Parc national du Durmitor (Žabljak)',
+                desc: "Route vers les montagnes du nord et tour à pied du Lac Noir entouré de forêts de pins noirs et de sommets karstiques."
+              },
+              {
+                header: 'Jour 6 — Canyon de la Tara & Pont de Đurđevića',
+                desc: "Excursion vers les gorges les plus profondes d'Europe avec traversée du pont de Đurđevića Tara et marche le long de la rivière turquoise."
+              },
+              {
+                header: 'Jour 7 — Sommets du Durmitor',
+                desc: "Randonnée d'altitude vers le col de Sedlo ou les grottes de glace de Ledena Pećina au cœur du massif calcaire."
+              },
+              {
+                header: 'Jour 8 — Route vers l’Albanie & Shkodër',
+                desc: "Passage vers l'Albanie, arrêt au château de Rozafa dominant le lac de Shkodër et continuation vers le sud du pays."
+              },
+              {
+                header: 'Jour 9 — Col de Llogara & Himarë',
+                desc: "Franchissement du spectaculaire col montagneux de Llogara à 1 027 mètres plongeant directement sur la mer Ionienne jusqu'à Himarë."
+              },
+              {
+                header: 'Jour 10 — Plage de Gjipe',
+                desc: "Randonnée facile à travers un canyon rougeâtre jusqu'à la crique sauvage de Gjipe nichée entre deux hautes falaises."
+              },
+              {
+                header: 'Jour 11 — Dhërmi & Jale',
+                desc: "Journée côtière entre le village perché de Dhërmi, la plage de galets blancs de Jale et la baie préservée d'Aquarium."
+              },
+              {
+                header: 'Jour 12 — Porto Palermo & Qeparo',
+                desc: "Visite de la forteresse triangulaire d'Ali Pacha sur la presqu'île de Porto Palermo et balade dans le vieux village de pierre de Qeparo."
+              },
+              {
+                header: 'Jour 13 — Ksamil & Butrint',
+                desc: "Excursion vers les îlots turquoise de Ksamil pour la baignade et visite du site archéologique antique de Butrint au milieu d'une lagune boisée."
+              },
+              {
+                header: 'Jour 14 — Tirana & Retour Paris',
+                desc: "Remontée matinale vers Tirana, tour rapide de la place Skanderbeg et du marché Pazari i Ri avant le vol retour."
+              }
+            ]
+          },
+          {
+            id: 'sep-3',
+            rank: 3,
+            title: 'Croatie & Bosnie-Herzégovine',
+            cities: 'Split · Hvar · Mostar · Dubrovnik',
+            budget: '~1 460 € / pers.',
+            weather: 'Air 26-29 °C · Eau 23-25 °C',
+            relief: 'Îles dalmates, cascades & falaises',
+            allerParis: 'Vol direct Paris–Split / retour Dubrovnik (2h15)',
+            countrySplit: [
+              { country: 'Croatie', info: 'Catamarans (~3h)' },
+              { country: 'Bosnie-Herzégovine', info: 'Bus & taxis locaux (~6h30)' }
+            ],
+            summary: "Un combiné méditerranéen et balkanique sans voiture reliant les îles turquoise de Dalmatie, les cascades karstiques et le pont ottoman de Mostar jusqu'aux remparts de Dubrovnik.",
+            stops: ['Split & Hvar (5 nuits)', 'Mostar (3 nuits)', 'Dubrovnik (5 nuits)'],
+            days: [
+              {
+                header: 'Jour 1 — Split',
+                desc: "Arrivée à Split et exploration du palais antique de Dioclétien, du péristyle, de la cathédrale Saint-Domnius et de la promenade maritime de la Riva."
+              },
+              {
+                header: 'Jour 2 — Colline Marjan & Trogir',
+                desc: "Randonnée matinale dans le parc forestier de Marjan dominant les îles, suivie d'une excursion en bateau vers la cité médiévale de Trogir."
+              },
+              {
+                header: 'Jour 3 — Île de Hvar',
+                desc: "Traversée en catamaran rapide vers Hvar, montée à la forteresse Španjola et baignade dans les criques limpides des îles Pakleni."
+              },
+              {
+                header: 'Jour 4 — Stari Grad & Champs de lavande',
+                desc: "Excursion vers la plaine historique de Stari Grad classée à l'UNESCO et baignade dans les criques rocheuses de la côte nord de Hvar."
+              },
+              {
+                header: 'Jour 5 — Parc national de Krka',
+                desc: "Journée d'excursion vers les chutes d'eau spectaculaires de Skradinski Buk et promenade sur les sentiers sur pilotis au-dessus des bassins turquoise."
+              },
+              {
+                header: 'Jour 6 — Route vers Mostar (Bosnie-Herzégovine)',
+                desc: "Trajet en bus vers l'intérieur bosnien et découverte du célèbre Vieux Pont (Stari Most) ainsi que du vieux bazar ottoman de Kujundžiluk."
+              },
+              {
+                header: 'Jour 7 — Cascades de Kravice & Blagaj',
+                desc: "Excursion vers les grandes chutes en amphithéâtre de Kravice pour la baignade et visite du monastère derviche de Blagaj adossé à une falaise."
+              },
+              {
+                header: 'Jour 8 — Počitelj & Mostar',
+                desc: "Balade dans le village fortifié ottoman en pierre de Počitelj surplombant la rivière Neretva et coucher de soleil depuis le pont Lučki."
+              },
+              {
+                header: 'Jour 9 — Route vers Dubrovnik',
+                desc: "Descente en bus vers la côte dalmate et première promenade au coucher du soleil sur la rue principale pavée du Stradun."
+              },
+              {
+                header: 'Jour 10 — Remparts de Dubrovnik & Fort Lovrijenac',
+                desc: "Tour intégral des deux kilomètres de remparts maritimes dès l'ouverture et visite du fort Lovrijenac perché sur son promontoire rocheux."
+              },
+              {
+                header: 'Jour 11 — Île de Lokrum',
+                desc: "Traversée de 15 minutes en bateau vers la réserve naturelle de Lokrum pour marcher dans les jardins botaniques et nager dans le petit lac salé de la Mer Morte."
+              },
+              {
+                header: 'Jour 12 — Îles Élaphites (Koločep, Lopud & Šipan)',
+                desc: "Excursion maritime d'une journée à la découverte des trois îles sans voiture de Koločep, Lopud (plage de sable de Šunj) et Šipan."
+              },
+              {
+                header: 'Jour 13 — Mont Srđ & Cavtat',
+                desc: "Montée en téléphérique au sommet du mont Srđ pour la vue panoramique sur la vieille ville et après-midi baignade dans la baie paisible de Cavtat."
+              },
+              {
+                header: 'Jour 14 — Dubrovnik & Retour Paris',
+                desc: "Dernière baignade matinale à la plage de Banje face aux remparts avant le transfert vers l'aéroport de Dubrovnik."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'decembre',
+        label: 'Décembre · 14 jours',
+        intro: "Deux semaines en fin d'année, entre ambiance hivernale féerique ou chaleur tropicale.",
+        destinations: [
+          {
+            id: 'dec-1',
+            rank: 1,
+            title: 'Pologne',
+            cities: 'Varsovie · Wrocław · Cracovie · Zakopane',
+            budget: '~1 255 € / pers.',
+            weather: 'Air -2 à 4 °C',
+            relief: 'Capitales historiques, marchés de Noël & Tatras',
+            allerParis: 'Vol direct Paris–Varsovie / retour Cracovie (2h15)',
+            surPlace: 'Trains express EIP & bus (~8h30 cumulées)',
+            summary: "Le grand circuit hivernal polonais reliant les illuminations de Varsovie et les lutins de Wrocław aux marchés de Noël de Cracovie et aux sommets enneigés des Tatras à Zakopane.",
+            stops: ['Varsovie (3 nuits)', 'Wrocław (3 nuits)', 'Cracovie (4 nuits)', 'Zakopane (3 nuits)'],
+            days: [
+              {
+                header: 'Jour 1 — Varsovie',
+                desc: "Arrivée dans la capitale polonaise et découverte de la vieille ville reconstruite, de la place du Château et des illuminations hivernales de la Voie Royale."
+              },
+              {
+                header: 'Jour 2 — Varsovie (Łazienki & Praga)',
+                desc: "Promenade dans le parc royal Łazienki autour du palais sur l'eau, visite du musée Polin ou du Palais de la Culture et soirée dans les halles gourmandes Hala Koszyki."
+              },
+              {
+                header: 'Jour 3 — Palais de Wilanów',
+                desc: "Excursion au sud de la ville pour visiter le palais baroque de Wilanów et ses jardins illuminés par le festival hivernal des lumières."
+              },
+              {
+                header: 'Jour 4 — Route vers Wrocław',
+                desc: "Trajet en train express vers Wrocław et découverte de la grand-place Rynek ainsi que de son grand marché de Noël féerique."
+              },
+              {
+                header: 'Jour 5 — Wrocław (Ostrów Tumski)',
+                desc: "Exploration de l'île historique de la Cathédrale à la tombée de la nuit lors de l'allumage manuel des réverbères au gaz et chasse aux célèbres petits lutins de bronze."
+              },
+              {
+                header: 'Jour 6 — Panorama de Racławice & Halle du Centenaire',
+                desc: "Visite de la Halle du Centenaire classée à l'UNESCO, balade le long de l'Oder et marché couvert Hala Targowa."
+              },
+              {
+                header: 'Jour 7 — Route vers Cracovie',
+                desc: "Arrivée en train à Cracovie, balade sur l'immense place Rynek Główny, visite de la Halle aux Draps et concert de trompette de la basilique Sainte-Marie."
+              },
+              {
+                header: 'Jour 8 — Château du Wawel & Kazimierz',
+                desc: "Visite de la colline royale du Wawel le matin suivie d'une exploration du quartier historique de Kazimierz, de ses synagogues et de sa place Plac Nowy."
+              },
+              {
+                header: 'Jour 9 — Mines de sel de Wieliczka',
+                desc: "Excursion souterraine dans les galeries sculptées et la cathédrale de sel de Wieliczka classées à l'UNESCO à 135 mètres de profondeur."
+              },
+              {
+                header: 'Jour 10 — Tertre de Kościuszko & Podgórze',
+                desc: "Ascension du tertre panoramique de Kościuszko pour la vue sur Cracovie et balade sur la passerelle Bernatka vers le quartier de Podgórze."
+              },
+              {
+                header: 'Jour 11 — Route vers Zakopane (Monts Tatras)',
+                desc: "Trajet vers la capitale hivernale au pied des Tatras et découverte de l'architecture traditionnelle en bois de la rue Krupówki."
+              },
+              {
+                header: 'Jour 12 — Lac Morskie Oko',
+                desc: "Randonnée hivernale au cœur du parc national des Tatras jusqu'au grand lac glaciaire gelé de Morskie Oko entouré de parois enneigées."
+              },
+              {
+                header: 'Jour 13 — Gubałówka & Thermes de Chochołów',
+                desc: "Montée en funiculaire au mont Gubałówka pour la vue sur toute la chaîne des Tatras, suivie d'un après-midi détente dans les bassins extérieurs chauds des thermes de Chochołów."
+              },
+              {
+                header: 'Jour 14 — Cracovie & Retour Paris',
+                desc: "Retour matinal vers Cracovie pour les derniers achats au marché de Noël avant le vol retour vers Paris."
+              }
+            ]
+          },
+          {
+            id: 'dec-2',
+            rank: 2,
+            title: 'Thaïlande',
+            cities: 'Bangkok · Ayutthaya · Chiang Mai · Krabi',
+            budget: '~1 720 € / pers.',
+            weather: 'Air 28-32 °C · Eau 27-28 °C',
+            relief: 'Temples, montagnes du Nord & falaises karstiques',
+            allerParis: 'Vol direct ou 1 escale (11h30 à 14h)',
+            surPlace: 'Vols internes, train & bateaux (~6h30 cumulées)',
+            summary: "La saison sèche idéale pour combiner l'effervescence des temples et marchés de Bangkok, les montagnes verdoyantes de Chiang Mai et les falaises karstiques de la mer d'Andaman.",
+            stops: ['Bangkok (4 nuits)', 'Chiang Mai (4 nuits)', 'Krabi / Ao Nang (5 nuits)'],
+            days: [
+              {
+                header: 'Jour 1 — Bangkok',
+                desc: "Arrivée à Bangkok et première balade au coucher du soleil le long du fleuve Chao Phraya avec vue sur le temple illuminé du Wat Arun."
+              },
+              {
+                header: 'Jour 2 — Bangkok (Grand Palais & Wat Pho)',
+                desc: "Visite matinale du Grand Palais, du temple du Bouddha d'Émeraude et du Wat Pho abritant l'immense Bouddha couché doré."
+              },
+              {
+                header: 'Jour 3 — Excursion à Ayutthaya',
+                desc: "Journée en train vers l'ancienne capitale royale d'Ayutthaya pour explorer à vélo les temples en ruines et les grands stupas du parc historique."
+              },
+              {
+                header: 'Jour 4 — Marchés de Bangkok & Chinatown',
+                desc: "Immersion dans le marché ferroviaire de Maeklong ou le marché flottant d'Amphawa le matin, puis balade gastronomique dans les rues animées de Yaowarat (Chinatown)."
+              },
+              {
+                header: 'Jour 5 — Vol vers Chiang Mai',
+                desc: "Envol vers le nord montagneux et découverte à pied des temples anciens en teck et brique rouge à l'intérieur des douves de la vieille ville."
+              },
+              {
+                header: 'Jour 6 — Temple du Doi Suthep',
+                desc: "Montée dans la montagne jusqu'au temple doré du Wat Phra That Doi Suthep dominant toute la vallée de Chiang Mai et randonnée sur le sentier des moines (Wat Pha Lat)."
+              },
+              {
+                header: 'Jour 7 — Parc national de Doi Inthanon',
+                desc: "Excursion vers le point culminant de la Thaïlande à 2 565 mètres avec randonnée dans la forêt nuageuse et visite des pagodes royales jumelles."
+              },
+              {
+                header: 'Jour 8 — Sanctuaire d’éléphants éthique',
+                desc: "Journée en pleine nature dans un sanctuaire d'observation sans monte au cœur des collines boisées et cascade de Mae Sa."
+              },
+              {
+                header: 'Jour 9 — Vol vers Krabi (Mer d’Andaman)',
+                desc: "Descente vers le sud tropical et installation face aux pitons calcaires d'Ao Nang avec baignade au coucher du soleil."
+              },
+              {
+                header: 'Jour 10 — Presqu’île de Railay & Phra Nang',
+                desc: "Traversée en bateau traditionnel vers Railay entourée de falaises verticales pour explorer la grotte de Phra Nang et monter au lagon caché."
+              },
+              {
+                header: 'Jour 11 — Excursion aux 4 Îles',
+                desc: "Sortie en bateau entre Koh Poda, Chicken Island, Tup Island et son banc de sable découvert à marée basse pour nager dans une eau à 28 °C."
+              },
+              {
+                header: 'Jour 12 — Temple du Tigre (Wat Tham Sua)',
+                desc: "Ascension matinale des 1 260 marches jusqu'au sommet du temple du Tigre pour le panorama sur la forêt tropicale et les pains de sucre karstiques."
+              },
+              {
+                header: 'Jour 13 — Îles Hong',
+                desc: "Journée d'excursion vers la lagune émeraude fermée de Koh Hong, baignade sur sa plage de sable blanc et belvédère panoramique à 360°."
+              },
+              {
+                header: 'Jour 14 — Krabi & Retour Paris',
+                desc: "Dernière matinée baignade et marché local de Krabi avant le vol retour via Bangkok vers Paris."
+              }
+            ]
+          },
+          {
+            id: 'dec-3',
+            rank: 3,
+            title: 'Cambodge',
+            cities: 'Siem Reap · Battambang · Phnom Penh · Koh Rong',
+            budget: '~1 755 € / pers.',
+            weather: 'Air 29-32 °C · Eau 27-28 °C',
+            relief: "Temples d'Angkor, campagne & îles tropicales",
+            allerParis: 'Vol 1 escale (13h30 à 15h30)',
+            surPlace: 'Bus, bateaux & tuk-tuk (~11h cumulées)',
+            summary: "Un voyage lumineux en pleine saison sèche mêlant les temples millénaires d'Angkor envahis par la jungle, la campagne authentique de Battambang et les plages de sable blanc du golfe de Thaïlande.",
+            stops: ['Siem Reap (5 nuits)', 'Battambang (2 nuits)', 'Phnom Penh (2 nuits)', 'Koh Rong Samloem (4 nuits)'],
+            days: [
+              {
+                header: 'Jour 1 — Siem Reap',
+                desc: "Arrivée à Siem Reap et balade en fin de journée le long de la rivière et dans les allées animées du vieux marché Psar Chas."
+              },
+              {
+                header: 'Jour 2 — Angkor Wat & Angkor Thom',
+                desc: "Lever de soleil devant les tours d'Angkor Wat, exploration de la cité royale d'Angkor Thom et des visages sculptés du temple du Bayon."
+              },
+              {
+                header: 'Jour 3 — Ta Prohm & Preah Khan',
+                desc: "Découverte matinale du temple de Ta Prohm enlacé par les racines géantes de fromagers, suivie des temples de Preah Khan et Neak Pean."
+              },
+              {
+                header: 'Jour 4 — Banteay Srei & Phnom Kulen',
+                desc: "Excursion vers le temple finement ciselé en grès rose de Banteay Srei et baignade sous les cascades sacrées de la montagne de Phnom Kulen."
+              },
+              {
+                header: 'Jour 5 — Lac Tonlé Sap (Kampong Phluk)',
+                desc: "Navigation en pirogue à travers la forêt inondée et les maisons sur pilotis du village lacustre de Kampong Phluk."
+              },
+              {
+                header: 'Jour 6 — Route vers Battambang',
+                desc: "Trajet vers Battambang et balade parmi l'architecture coloniale et les vergers verdoyants bordant la rivière Sangker."
+              },
+              {
+                header: 'Jour 7 — Phnom Sampeau & Campagne',
+                desc: "Tour en train de bambou dans les rizières et ascension de la colline de Phnom Sampeau au crépuscule pour observer l'envol spectaculaire de millions de chauves-souris."
+              },
+              {
+                header: 'Jour 8 — Route vers Phnom Penh',
+                desc: "Descente vers la capitale cambodgienne et promenade au coucher du soleil sur les quais animés du Sisowath Quay au confluent du Mékong."
+              },
+              {
+                header: 'Jour 9 — Palais Royal & Marché Central',
+                desc: "Visite du Palais Royal, de la Pagode d'Argent, du temple Wat Phnom et immersion sous la coupole Art déco du grand Marché Central."
+              },
+              {
+                header: 'Jour 10 — Traversée vers Koh Rong Samloem',
+                desc: "Route vers la côte sud et traversée en bateau rapide vers l'île préservée de Koh Rong Samloem pour une première baignade sur la baie de Saracen."
+              },
+              {
+                header: 'Jour 11 — Plage de Lazy Beach',
+                desc: "Randonnée facile à travers la jungle tropicale jusqu'à Lazy Beach sur la côte ouest pour le snorkeling et le coucher de soleil."
+              },
+              {
+                header: 'Jour 12 — Phare & Plage de Sunset Beach',
+                desc: "Marche côtière vers le phare du sud offrant une vue panoramique sur l'archipel et après-midi farniente dans les eaux cristallines."
+              },
+              {
+                header: 'Jour 13 — Koh Rong (Long Set Beach)',
+                desc: "Excursion en bateau vers l'île voisine de Koh Rong pour profiter de ses grandes plages de sable blanc bordées de cocotiers."
+              },
+              {
+                header: 'Jour 14 — Phnom Penh & Retour Paris',
+                desc: "Traversée retour vers le continent et remontée directe vers l'aéroport de Phnom Penh pour le vol retour vers Paris."
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const state = {
+      activePeriodId: TRAVEL_PERIODS[0].id,
+      openCards: new Set()
+    };
+
+    function renderTabs() {
+      const nav = document.getElementById('tabs-nav');
+      nav.innerHTML = TRAVEL_PERIODS.map((period, index) => {
+        const isActive = period.id === state.activePeriodId;
+        return `
+          <button
+            type="button"
+            role="tab"
+            id="tab-${period.id}"
+            aria-selected="${isActive}"
+            aria-controls="panel-${period.id}"
+            tabindex="${isActive ? '0' : '-1'}"
+            class="tab-btn"
+            onclick="selectPeriod('${period.id}')"
+            onkeydown="handleTabKeyDown(event, ${index})"
+          >
+            ${period.label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function handleTabKeyDown(event, currentIndex) {
+      let targetIndex = null;
+      if (event.key === 'ArrowRight') {
+        targetIndex = (currentIndex + 1) % TRAVEL_PERIODS.length;
+      } else if (event.key === 'ArrowLeft') {
+        targetIndex = (currentIndex - 1 + TRAVEL_PERIODS.length) % TRAVEL_PERIODS.length;
+      }
+      if (targetIndex !== null) {
+        event.preventDefault();
+        const nextPeriod = TRAVEL_PERIODS[targetIndex];
+        selectPeriod(nextPeriod.id);
+        const btn = document.getElementById(`tab-${nextPeriod.id}`);
+        if (btn) btn.focus();
+      }
+    }
+
+    function selectPeriod(periodId) {
+      state.activePeriodId = periodId;
+      state.openCards.clear();
+      renderTabs();
+      renderMain();
+    }
+
+    function toggleCard(cardId) {
+      if (state.openCards.has(cardId)) {
+        state.openCards.delete(cardId);
+      } else {
+        state.openCards.add(cardId);
+      }
+      renderMain();
+    }
+
+    function renderMain() {
+      const container = document.getElementById('main-content');
+      const period = TRAVEL_PERIODS.find(p => p.id === state.activePeriodId);
+      if (!period) return;
+
+      container.innerHTML = `
+        <section
+          role="tabpanel"
+          id="panel-${period.id}"
+          aria-labelledby="tab-${period.id}"
+        >
+          <p class="period-intro">${period.intro}</p>
+          <div class="cards-stack">
+            ${period.destinations.map(dest => renderDestinationCard(dest)).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderDestinationCard(dest) {
+      const isOpen = state.openCards.has(dest.id);
+      const theme = RANK_THEMES[dest.rank] || RANK_THEMES[3];
+      const daysCount = dest.days.length;
+
+      const transportHtml = dest.countrySplit
+        ? `
+          <div class="transport-lines">
+            <div><strong>Aller depuis Paris :</strong> ${dest.allerParis}</div>
+            <div>
+              <strong>Sur place :</strong>
+              <span class="country-split">
+                ${dest.countrySplit.map(c => `<span class="country-chip"><strong>${c.country} :</strong> ${c.info}</span>`).join('')}
+              </span>
+            </div>
+          </div>
+        `
+        : `
+          <div class="transport-lines">
+            <div><strong>Aller depuis Paris :</strong> ${dest.allerParis}</div>
+            <div><strong>Sur place :</strong> ${dest.surPlace}</div>
+          </div>
+        `;
+
+      const stopsHtml = dest.stops.map(stop => `
+        <span
+          class="stop-pill"
+          style="background-color: ${theme.stopBg}; border-color: ${theme.stopBorder}; color: ${theme.stopText};"
+        >
+          ${stop}
+        </span>
+      `).join('');
+
+      const daysHtml = dest.days.map(item => `
+        <li class="timeline-item">
+          <span class="timeline-dot" style="background-color: ${theme.accent};"></span>
+          <div class="day-header">${item.header}</div>
+          <p class="day-desc">${item.desc}</p>
+        </li>
+      `).join('');
+
+      return `
+        <article class="dest-card" style="border-left-color: ${theme.accent};">
+          <div class="card-preview" style="background: ${theme.headerBg};">
+            <span class="rank-badge" style="background-color: ${theme.accent};">
+              ${theme.badgeText}
+            </span>
+
+            <h2 class="dest-title">${dest.title}</h2>
+            <p class="dest-cities" style="color: ${theme.citiesColor};">${dest.cities}</p>
+
+            <div class="meta-grid">
+              <div class="meta-pill">
+                <svg class="meta-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.121 15.536c-1.171 1.952-3.07 1.952-4.242 0-1.172-1.953-1.172-5.119 0-7.072 1.171-1.952 3.07-1.952 4.242 0M8 10.5h4m-4 3h4" />
+                </svg>
+                <div class="meta-content">
+                  <span class="meta-label">Budget</span>
+                  <div class="meta-value">${dest.budget}</div>
+                </div>
+              </div>
+
+              <div class="meta-pill">
+                <svg class="meta-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                </svg>
+                <div class="meta-content">
+                  <span class="meta-label">Météo</span>
+                  <div class="meta-value">${dest.weather}</div>
+                </div>
+              </div>
+
+              <div class="meta-pill meta-pill--wide">
+                <svg class="meta-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 20h18L14 6l-4 7-3-4-4 11z" />
+                </svg>
+                <div class="meta-content">
+                  <span class="meta-label">Relief &amp; style</span>
+                  <div class="meta-value">${dest.relief}</div>
+                </div>
+              </div>
+
+              <div class="meta-pill meta-pill--wide">
+                <svg class="meta-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                </svg>
+                <div class="meta-content">
+                  <span class="meta-label">Transport</span>
+                  ${transportHtml}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            class="card-toggle"
+            aria-expanded="${isOpen}"
+            aria-controls="drawer-${dest.id}"
+            style="background-color: ${isOpen ? theme.toggleBgHover : theme.toggleBg}; color: ${theme.toggleColor};"
+            onmouseover="this.style.backgroundColor='${theme.toggleBgHover}'"
+            onmouseout="this.style.backgroundColor='${isOpen ? theme.toggleBgHover : theme.toggleBg}'"
+            onclick="toggleCard('${dest.id}')"
+          >
+            <span class="toggle-text">
+              ${isOpen ? "Masquer l'itinéraire" : `Voir l'itinéraire (${daysCount} jours)`}
+            </span>
+            <span class="chevron-box" style="color: ${theme.accent};">
+              <svg class="chevron-svg ${isOpen ? 'is-open' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </span>
+          </button>
+
+          <div id="drawer-${dest.id}" class="accordion-wrapper ${isOpen ? 'is-open' : ''}">
+            <div class="accordion-inner">
+              <div class="drawer-body">
+                <div>
+                  <h3 class="section-heading">En bref</h3>
+                  <p class="summary-text">${dest.summary}</p>
+                </div>
+
+                <div>
+                  <h3 class="section-heading">Les étapes clés</h3>
+                  <div class="stops-list">${stopsHtml}</div>
+                </div>
+
+                <div>
+                  <h3 class="section-heading">Programme jour par jour (${daysCount} jours)</h3>
+                  <ol class="timeline" style="border-left-color: ${theme.timelineBorder};">
+                    ${daysHtml}
+                  </ol>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderTabs();
+      renderMain();
+    });
+  </script>
+</body>
+</html>
